@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8-Month DevOps Roadmap</title>
+<meta name="description" content="Day-by-day DevOps study plan: Linux, networking, Docker, CI/CD, AWS, Terraform, Kubernetes. Tick off each day and track progress.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f7; --surface:#ffffff; --ink:#14232e; --muted:#5a6b78; --line:#d5dde3;
+  --track:#dde4ea; --accent:#0f766e; --accent-ink:#ffffff; --now:#b45309; --code:#e8eef2;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a22; --surface:#16252f; --ink:#e6edf2; --muted:#93a4b1; --line:#2a3b47;
+    --track:#26373f; --accent:#2dd4bf; --accent-ink:#06211e; --now:#f59e0b; --code:#223541;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a22; --surface:#16252f; --ink:#e6edf2; --muted:#93a4b1; --line:#2a3b47;
+  --track:#26373f; --accent:#2dd4bf; --accent-ink:#06211e; --now:#f59e0b; --code:#223541;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+header{max-width:1100px;margin:0 auto;padding:40px 20px 8px}
+h1{font:700 clamp(2rem,5vw,3.4rem)/1.05 var(--head);margin:0 0 10px;letter-spacing:-.02em}
+.sub{margin:0;color:var(--muted);max-width:60ch}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;margin:24px 0 14px}
+.total{font:700 2.2rem/1 var(--head)}
+.total small{font:400 1rem var(--body);color:var(--muted);margin-left:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-left:auto}
+.ctl label{font-size:.9rem;color:var(--muted)}
+input[type=date],button.btn{font:inherit;font-size:.9rem;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+button.btn{cursor:pointer}
+button.btn:hover{border-color:var(--accent)}
+.strip{display:grid;grid-template-columns:repeat(34,1fr);gap:3px;height:34px}
+.strip a{display:block;border-radius:3px;background:linear-gradient(to top,var(--accent) var(--p,0%),var(--track) var(--p,0%));position:relative}
+.strip a.now{outline:2px solid var(--now);outline-offset:1px}
+.striplabel{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin:6px 0 0}
+.layout{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:250px 1fr;gap:32px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+nav a{display:block;text-decoration:none;padding:9px 10px;border-left:3px solid var(--track);margin-bottom:2px}
+nav a:hover{background:var(--surface)}
+nav a.active{border-left-color:var(--accent)}
+nav .n{font-weight:500;font-size:.95rem}
+nav .p{font-size:.8rem;color:var(--muted)}
+.month{margin:0 0 48px}
+.month h2{font:700 1.7rem/1.15 var(--head);margin:0 0 6px;letter-spacing:-.01em}
+.month .note{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:0 0 10px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;font:500 1.02rem var(--head)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(45deg)}
+summary .c{margin-left:auto;font:400 .85rem var(--body);color:var(--muted);white-space:nowrap}
+summary .tag{font:500 .75rem var(--body);background:var(--now);color:#fff;border-radius:4px;padding:1px 7px}
+details.full summary .c{color:var(--accent);font-weight:500}
+ul{list-style:none;margin:0;padding:2px 14px 12px}
+li{border-top:1px solid var(--line)}
+li label{display:flex;gap:12px;padding:9px 0;cursor:pointer;align-items:flex-start}
+li input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+li strong{font-weight:500;min-width:3.6em;display:inline-block}
+li.done span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--track)}
+code{font:400 .86em var(--mono);background:var(--code);padding:1px 5px;border-radius:4px}
+.ms{margin:4px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0;font-size:.95rem}
+.rules{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 18px 14px;margin:0 0 40px}
+.rules h2{font:700 1.3rem var(--head);margin:14px 0 6px}
+.rules ol{margin:0;padding-left:20px}
+footer{max-width:1100px;margin:0 auto;padding:10px 20px 60px;color:var(--muted);font-size:.85rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:10px}
+  nav{position:static;display:flex;gap:6px;overflow-x:auto;max-height:none;padding-bottom:6px}
+  nav a{flex:none;border-left:0;border-bottom:3px solid var(--track);padding:6px 10px}
+  nav a.active{border-bottom-color:var(--accent)}
+  .ctl{margin-left:0}
+  .strip{height:26px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary::before{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>8-month DevOps roadmap</h1>
+  <p class="sub">34 weeks from Linux basics to a Kubernetes capstone. Tick each day as you finish it. Your progress is saved in this browser.</p>
+  <div class="top">
+    <div class="total" id="total" aria-live="polite">0%<small id="totalDetail"></small></div>
+    <div class="ctl">
+      <label for="start">Start date</label>
+      <input type="date" id="start">
+      <button class="btn" id="theme" type="button">Switch theme</button>
+      <button class="btn" id="reset" type="button">Reset progress</button>
+    </div>
+  </div>
+  <div class="strip" id="strip" role="list" aria-label="Progress by week"></div>
+  <div class="striplabel"><span>Week 1</span><span>Week 34</span></div>
+</header>
+
+<div class="layout">
+  <nav id="nav" aria-label="Months"></nav>
+  <main id="main">
+    <section class="rules">
+      <h2>Ground rules</h2>
+      <ol>
+        <li>Type every command yourself. Spend twice as long doing as watching.</li>
+        <li>Keep a <code>commands.txt</code> of everything you had to look up.</li>
+        <li>Push every exercise to GitHub and commit daily.</li>
+        <li>Do 2-3 CP problems a week only.</li>
+        <li>Daily time: 2 hours on weekdays, 3-4 hours on Saturday, Sunday for review and rest.</li>
+        <li>If a week slips, extend it instead of skipping it. In exam weeks, keep to 30 minutes of revision.</li>
+      </ol>
+    </section>
+  </main>
+</div>
+<footer>Study plan only. Check cloud pricing before each lab, set billing alarms, and destroy resources after practice.</footer>
+
+<script>
+const PLAN = [
+{ m:"Month 1: Linux, Git, Bash", ms:"Milestone: Linux, Git, and Bash done.", weeks:[
+ { t:"Linux basics", d:[
+  "Mon: Install Ubuntu (VM or WSL). Learn `pwd`, `cd`, `ls -la`, `mkdir -p`, `touch`.",
+  "Tue: `cp`, `mv`, `rm -r`, `cat`, `less`, `head`, `tail`, `wc`.",
+  "Wed: Filesystem hierarchy (`/etc`, `/var`, `/home`, `/proc`). Hard vs soft links.",
+  "Thu: `nano` or `vim`. Pipes and redirection (`>`, `>>`, `2>`, `&>`).",
+  "Fri: `grep`, `find`, `which`, `man`.",
+  "Sat: Finish the Linux homework. Start OverTheWire Bandit levels 0-10.",
+  "Sun: Review `commands.txt`. Rest."]},
+ { t:"Users, permissions, processes", d:[
+  "Mon: `useradd`, `usermod`, `passwd`, `/etc/passwd`, `/etc/group`.",
+  "Tue: `sudo`, sudoers, `chmod` (symbolic and numeric), `chown`, `umask`.",
+  "Wed: SUID, SGID, sticky bit. Package management with `apt` and `dpkg`.",
+  "Thu: `ps`, `top`, `htop`, `kill`, signals, background jobs, `nohup`.",
+  "Fri: `systemctl`, unit files, enabling services, `journalctl`.",
+  "Sat: Install Nginx and manage it as a service. Break and fix it on purpose. Bandit 10-20.",
+  "Sun: Review. Convert 644, 755, 600 to rwx without looking."]},
+ { t:"Git, SSH, cron", d:[
+  "Mon: `init`, `add`, `commit`, `log`, `diff`, `.gitignore`. Create the GitHub repo.",
+  "Tue: Branching, merging, resolving conflicts. Play Learn Git Branching.",
+  "Wed: Rebase vs merge, `stash`, `reset` vs `revert`, `reflog`.",
+  "Thu: Pull requests, code review, tags. GitHub Flow and Git Flow.",
+  "Fri: `ssh-keygen`, key login, `~/.ssh/config`, `scp`, `rsync`.",
+  "Sat: `crontab` syntax. Cron job that logs the date every minute. `tar` and `gzip`.",
+  "Sun: Review. Push all notes to GitHub."]},
+ { t:"Bash scripting", d:[
+  "Mon: Shebang, variables, quoting, command substitution, exit codes.",
+  "Tue: Arguments (`$1`, `$@`, `$#`), `read`, conditionals, `[[ ]]`, file tests.",
+  "Wed: `for`, `while`, `case`, functions.",
+  "Thu: `grep`, `sed`, `awk`, `cut`, `sort`, `uniq` on real log files.",
+  "Fri: `set -euo pipefail`, `trap`, timestamped logging. Run ShellCheck.",
+  "Sat: Write 3 scripts: backup, log cleanup, health check. Schedule via cron. Push to GitHub.",
+  "Sun: Review."]}
+]},
+{ m:"Month 2: Networking, Nginx, Python", ms:"Milestone: Linux, networking, and scripting in Bash and Python.", weeks:[
+ { t:"Networking fundamentals", d:[
+  "Mon: OSI vs TCP/IP layers.",
+  "Tue: IPv4, public vs private ranges, NAT, gateways.",
+  "Wed: Subnetting and CIDR. Do 20 problems on paper.",
+  "Thu: TCP vs UDP, three-way handshake, ports 22, 53, 80, 443, 3306, 5432.",
+  "Fri: DNS records A, AAAA, CNAME, MX, TXT, NS, TTL. Practice `dig` and `nslookup`.",
+  "Sat: `ping`, `traceroute`, `curl -v`, `ss`, `ip`. Capture traffic in Wireshark.",
+  "Sun: Write \"What happens when you type a URL?\" from memory."]},
+ { t:"HTTP, TLS, load balancing, Nginx", d:[
+  "Mon: HTTP methods, status codes, headers, cookies, HTTP/2.",
+  "Tue: SSL/TLS, certificates, CA chain, handshake. Use `openssl s_client`.",
+  "Wed: `ufw` and `iptables` basics. Block and allow a port.",
+  "Thu: L4 vs L7 load balancing, algorithms, health checks. Reverse proxy.",
+  "Fri: Nginx server blocks, static site, logs.",
+  "Sat: Nginx reverse proxy and load balancing across 2 apps. HTTPS with a self-signed cert.",
+  "Sun: Review."]},
+ { t:"Python basics", d:[
+  "Mon: Syntax, data types, conditionals, loops.",
+  "Tue: Functions, modules, virtual environments, `pip`.",
+  "Wed: Lists, dicts, comprehensions. File handling.",
+  "Thu: `os`, `sys`, `pathlib`, `subprocess`.",
+  "Fri: `argparse`, exceptions, `logging`.",
+  "Sat: Build a CLI tool that scans a folder and reports large files.",
+  "Sun: Review."]},
+ { t:"Python for automation", d:[
+  "Mon: JSON and YAML parsing.",
+  "Tue: `requests`. Call a public API.",
+  "Wed: Write a website uptime checker that logs results.",
+  "Thu: Basic `pytest`.",
+  "Fri: Intro to `boto3`. Install the AWS CLI.",
+  "Sat: Rewrite your health-check script in Python. Push to GitHub.",
+  "Sun: Review."]}
+]},
+{ m:"Month 3: Backend with Java, SQL, Spring Boot", ms:"Milestone: Project 1, a REST API, is done.", note:"Compressed on purpose. The goal is one deployable app, not backend mastery.", weeks:[
+ { t:"SQL and PostgreSQL", d:[
+  "Mon: Install PostgreSQL. Tables, data types, `INSERT`, `SELECT`.",
+  "Tue: `WHERE`, `ORDER BY`, `GROUP BY`, aggregates.",
+  "Wed: Joins. Do 15 join problems.",
+  "Thu: Indexes, transactions, normalization.",
+  "Fri: Users and privileges. `pg_dump` and restore.",
+  "Sat: Design the schema for your project and seed it.",
+  "Sun: Review."]},
+ { t:"Spring Boot basics", d:[
+  "Mon: Java refresher: OOP, collections, streams, exceptions. Maven basics.",
+  "Tue: Create a Spring Boot project. Controllers and a hello endpoint.",
+  "Wed: Dependency injection. Controller, service, repository layers.",
+  "Thu: Spring Data JPA, entities, connect to PostgreSQL.",
+  "Fri: CRUD endpoints for one entity.",
+  "Sat: Test with Postman. Add validation and error handling.",
+  "Sun: Review."]},
+ { t:"REST API build", d:[
+  "Mon: More entities and relationships.",
+  "Tue: DTOs, pagination, filtering.",
+  "Wed: Config via `application.yml` and environment variables.",
+  "Thu: Spring Security basics.",
+  "Fri: JWT authentication.",
+  "Sat: Register, login, protected endpoints.",
+  "Sun: Review."]},
+ { t:"Testing and polish", d:[
+  "Mon: JUnit and Mockito unit tests.",
+  "Tue: Integration tests for 2-3 endpoints.",
+  "Wed: `/health` endpoint with Spring Actuator.",
+  "Thu: Logging and profiles (dev, prod).",
+  "Fri: Write the README: setup, endpoints, architecture.",
+  "Sat: Fix bugs. Push Project 1 to GitHub.",
+  "Sun: Review."]},
+ { t:"Buffer and DSA refresh", d:[
+  "Mon-Wed: Finish anything unfinished. Optional Redis caching.",
+  "Thu-Sat: 10 CP or LeetCode problems. Review SQL and Java interview questions.",
+  "Sun: Review."]}
+]},
+{ m:"Month 4: Docker and CI/CD", ms:"Milestone: full CI/CD pipeline for Project 1.", weeks:[
+ { t:"Docker basics", d:[
+  "Mon: Install Docker. Images vs containers. `run`, `ps`, `exec`, `logs`, `stop`, `rm`.",
+  "Tue: Docker Hub, port mapping, environment variables.",
+  "Wed: Dockerfile: `FROM`, `COPY`, `RUN`, `CMD` vs `ENTRYPOINT`, `EXPOSE`.",
+  "Thu: Volumes, bind mounts, bridge networking.",
+  "Fri: Containerize a tiny Python or Nginx app.",
+  "Sat: Containerize Project 1 and run it against Postgres in a container.",
+  "Sun: Review."]},
+ { t:"Docker advanced and Compose", d:[
+  "Mon: Multi-stage builds, `.dockerignore`, image size.",
+  "Tue: Docker Compose with app, DB, volumes, env files.",
+  "Wed: Healthchecks, `depends_on`, restart policies.",
+  "Thu: Non-root user, minimal base image, scan with Trivy.",
+  "Fri: Resource limits, `docker system prune`, debug a crashing container.",
+  "Sat: Compose stack with app, Postgres, and Nginx. Push images to Docker Hub.",
+  "Sun: Review. The whole app runs with `docker compose up`."]},
+ { t:"GitHub Actions", d:[
+  "Mon: CI/CD concepts and workflow syntax.",
+  "Tue: First workflow: build and test on every push.",
+  "Wed: Secrets, caching, matrix builds.",
+  "Thu: Build and push a Docker image to a registry.",
+  "Fri: Add Trivy scan and linting.",
+  "Sat: Deploy step: SSH into a VM and run `docker compose pull && up -d`.",
+  "Sun: Review."]},
+ { t:"Jenkins and releases", d:[
+  "Mon: Run Jenkins in Docker. Tour the UI and plugins.",
+  "Tue: Write a declarative `Jenkinsfile`: build, test, package.",
+  "Wed: Credentials, webhooks, agents.",
+  "Thu: Git tags, semantic versioning, changelogs.",
+  "Fri: Rolling, blue/green, canary, rollback.",
+  "Sat: Build the same pipeline in Jenkins as in Actions and compare.",
+  "Sun: Review."]}
+]},
+{ m:"Month 5: AWS", ms:"Milestone: Project 2, the app live on AWS.", note:"Set a billing alarm first. Delete resources after each lab.", weeks:[
+ { t:"Foundations, IAM, EC2", d:[
+  "Mon: Create account, enable MFA, billing alerts. Regions, AZs, shared responsibility.",
+  "Tue: IAM users, groups, roles, policies, least privilege.",
+  "Wed: EC2 instance types, AMIs, key pairs, security groups.",
+  "Thu: EBS, Elastic IP, user data scripts.",
+  "Fri: Launch an instance, SSH in, install Docker.",
+  "Sat: Run your Compose stack on EC2, then terminate it.",
+  "Sun: Review."]},
+ { t:"VPC networking", d:[
+  "Mon: VPC, CIDR planning, public and private subnets.",
+  "Tue: Route tables, Internet Gateway, NAT Gateway.",
+  "Wed: Security groups vs NACLs.",
+  "Thu: Bastion host pattern. VPC peering (awareness).",
+  "Fri: Draw the architecture diagram first.",
+  "Sat: Build a custom VPC by hand with the app in a private subnet.",
+  "Sun: Review."]},
+ { t:"S3, RDS, ALB, Route 53", d:[
+  "Mon: S3 buckets, policies, versioning, lifecycle, encryption, static hosting.",
+  "Tue: RDS engines, Multi-AZ, snapshots, backups.",
+  "Wed: ALB vs NLB, target groups, health checks.",
+  "Thu: Route 53 records and ACM certificates for HTTPS.",
+  "Fri: CloudWatch metrics, logs, alarms. CloudTrail basics.",
+  "Sat: Deploy Project 1: EC2 in a private subnet, RDS, ALB with HTTPS.",
+  "Sun: Review."]},
+ { t:"AWS extras and Project 2", d:[
+  "Mon: Auto Scaling groups and launch templates.",
+  "Tue: Lambda and API Gateway basics.",
+  "Wed: ECR, ECS basics, SQS, SNS.",
+  "Thu: Secrets Manager, Systems Manager, RDS backup and restore.",
+  "Fri: `boto3` script that lists and stops EC2 instances and uploads to S3.",
+  "Sat: Finish Project 2 with diagram, README, and screenshots.",
+  "Sun: Review."]}
+]},
+{ m:"Month 6: Terraform, Ansible, AWS exam prep", ms:"Milestone: infrastructure as code and exam readiness.", weeks:[
+ { t:"Terraform basics", d:[
+  "Mon: Install Terraform. Providers, resources, `init`, `plan`, `apply`, `destroy`.",
+  "Tue: Variables, outputs, `locals`, data sources.",
+  "Wed: State. Remote state in S3 with DynamoDB locking.",
+  "Thu: EC2 instance and security group in code.",
+  "Fri: VPC with subnets in code.",
+  "Sat: Rebuild your AWS network from Terraform, then destroy it.",
+  "Sun: Review."]},
+ { t:"Terraform advanced", d:[
+  "Mon: Modules: a VPC module and an EC2 module.",
+  "Tue: `count`, `for_each`, conditionals, lifecycle rules.",
+  "Wed: Workspaces and dev, staging, prod structure.",
+  "Thu: `terraform import`, `fmt`, `validate`.",
+  "Fri: Add RDS and ALB to your code.",
+  "Sat: Whole Project 2 from one `terraform apply`. Run `plan` on PRs in Actions.",
+  "Sun: Review."]},
+ { t:"Ansible", d:[
+  "Mon: Install Ansible. Inventory and ad-hoc commands.",
+  "Tue: First playbook: install Nginx on a server.",
+  "Wed: Variables, handlers, Jinja2 templates.",
+  "Thu: Roles and idempotency.",
+  "Fri: Playbook that sets up Docker and deploys your app.",
+  "Sat: Terraform creates the VM, Ansible configures it.",
+  "Sun: Review."]},
+ { t:"AWS exam prep", d:[
+  "Mon-Fri: Study for Solutions Architect Associate, one domain a day: security, resilience, performance, cost, review.",
+  "Sat: Full practice exam. Review wrong answers.",
+  "Sun: Review. Book the exam if you score 75% or more and the cost fits your budget."]}
+]},
+{ m:"Month 7: Kubernetes", ms:"Milestone: app on Kubernetes with GitOps.", weeks:[
+ { t:"Kubernetes basics", d:[
+  "Mon: Architecture: API server, etcd, scheduler, kubelet. Install kind or minikube and `kubectl`.",
+  "Tue: Pods and ReplicaSets. `get`, `describe`, `logs`, `exec`.",
+  "Wed: Deployments, rolling updates, rollbacks.",
+  "Thu: Services: ClusterIP, NodePort, LoadBalancer.",
+  "Fri: YAML manifests and `kubectl apply`.",
+  "Sat: Deploy an app with 3 replicas. Delete pods and watch it heal.",
+  "Sun: Review."]},
+ { t:"Config, storage, networking", d:[
+  "Mon: ConfigMaps and Secrets.",
+  "Tue: Namespaces, labels, selectors.",
+  "Wed: Ingress and an Nginx ingress controller.",
+  "Thu: Volumes, PersistentVolumes, PVCs.",
+  "Fri: StatefulSets. Run Postgres in the cluster.",
+  "Sat: Deploy Project 1 and Postgres on Kubernetes with Ingress.",
+  "Sun: Review."]},
+ { t:"Operations", d:[
+  "Mon: Liveness and readiness probes.",
+  "Tue: Resource requests and limits. HPA autoscaling.",
+  "Wed: RBAC, ServiceAccounts, NetworkPolicies.",
+  "Thu: Jobs, CronJobs, DaemonSets.",
+  "Fri: Troubleshoot CrashLoopBackOff, ImagePullBackOff, Pending, OOMKilled. Break things on purpose.",
+  "Sat: Run 10 troubleshooting scenarios.",
+  "Sun: Review."]},
+ { t:"Helm and GitOps", d:[
+  "Mon: Helm basics: install a chart, values files.",
+  "Tue: Write your own Helm chart for Project 1.",
+  "Wed: Kustomize (awareness).",
+  "Thu: Install ArgoCD and connect a Git repo.",
+  "Fri: Auto-sync deployments from Git.",
+  "Sat: Push code, Actions builds the image, ArgoCD deploys it.",
+  "Sun: Review."]},
+ { t:"Kubernetes on AWS", d:[
+  "Mon: EKS concepts. Check the control plane cost and keep labs short.",
+  "Tue: Create an EKS cluster with Terraform or `eksctl`. Deploy the app.",
+  "Wed: Tear the cluster down the same day.",
+  "Thu: Alternative: k3s on EC2 to save money.",
+  "Fri: `kubectl` speed drills in CKA style.",
+  "Sat: Write up Project 3 with diagrams.",
+  "Sun: Review."]}
+]},
+{ m:"Month 8: Observability, security, capstone, job hunt", ms:"Milestone: capstone done and applications sent.", weeks:[
+ { t:"Monitoring and logging", d:[
+  "Mon: SLI, SLO, SLA, golden signals, metrics vs logs vs traces.",
+  "Tue: Prometheus scraping, `node_exporter`, PromQL basics.",
+  "Wed: Grafana dashboards for CPU, memory, requests, errors.",
+  "Thu: Alertmanager: alert on high CPU and app down.",
+  "Fri: Logging with Loki and Promtail, or ELK.",
+  "Sat: Expose Spring Boot Actuator metrics to Prometheus. Build one dashboard.",
+  "Sun: Review."]},
+ { t:"Security, backup, disaster recovery", d:[
+  "Mon: Trivy in the pipeline, dependency scanning, secrets in CI.",
+  "Tue: AWS Secrets Manager or Vault basics.",
+  "Wed: IAM best practices. Harden SSH and Nginx.",
+  "Thu: Full vs incremental backups, RPO, RTO, S3 versioning.",
+  "Fri: Database backup and restore drill.",
+  "Sat: Write a disaster recovery runbook for your project.",
+  "Sun: Review."]},
+ { t:"Capstone", d:[
+  "Mon: Plan one project that shows code, Docker, CI/CD, Terraform, Kubernetes, and monitoring.",
+  "Tue-Thu: Fix gaps and clean up repos. Consistent names, `.gitignore`, no secrets.",
+  "Fri: Architecture diagram and a detailed README with screenshots.",
+  "Sat: Record a 3-5 minute demo video.",
+  "Sun: Review."]},
+ { t:"Job hunt", d:[
+  "Mon: One-page CV, GitHub profile README, LinkedIn.",
+  "Tue: Interview prep: Linux, networking, \"URL in the browser\".",
+  "Wed: Interview prep: Docker, Kubernetes, CI/CD, Terraform, AWS design.",
+  "Thu: Mock interview with a friend, or explain topics out loud.",
+  "Fri: Apply to internships, junior DevOps and cloud roles, infra-heavy backend roles, and remote roles.",
+  "Sat: Write a blog post about your capstone.",
+  "Sun: Plan next steps: CKA, Azure, SRE topics, or higher studies applications."]}
+]}
+];
+
+const KEY = "devops-roadmap-v1";
+let state = { done: {}, start: "", theme: "" };
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) state = Object.assign(state, s); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+const $ = (id) => document.getElementById(id);
+const main = $("main"), nav = $("nav"), strip = $("strip");
+
+function fmt(el, text) {
+  text.split("`").forEach((part, i) => {
+    if (i % 2) { const c = document.createElement("code"); c.textContent = part; el.appendChild(c); }
+    else el.appendChild(document.createTextNode(part));
+  });
+}
+
+const weekRefs = [];   // {id, items:[ids], details, count, strip}
+const monthRefs = [];  // {weeks:[idx], link, pct}
+let weekNo = 0;
+
+PLAN.forEach((month, mi) => {
+  const sec = document.createElement("section");
+  sec.className = "month"; sec.id = "m" + (mi + 1);
+  const h = document.createElement("h2"); h.textContent = month.m; sec.appendChild(h);
+  if (month.note) { const p = document.createElement("p"); p.className = "note"; p.textContent = month.note; sec.appendChild(p); }
+  const mref = { weeks: [], link: null, pct: null };
+  month.weeks.forEach((w) => {
+    weekNo++;
+    const wid = "w" + weekNo;
+    const det = document.createElement("details"); det.id = wid;
+    const sum = document.createElement("summary");
+    const title = document.createElement("span"); title.textContent = "Week " + weekNo + ": " + w.t;
+    const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "This week"; tag.hidden = true;
+    const cnt = document.createElement("span"); cnt.className = "c";
+    sum.append(title, tag, cnt); det.appendChild(sum);
+    const ul = document.createElement("ul");
+    const ids = [];
+    w.d.forEach((line, di) => {
+      const id = wid + "-" + di; ids.push(id);
+      const idx = line.indexOf(":");
+      const li = document.createElement("li"); li.id = "li-" + id;
+      const lab = document.createElement("label");
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = id;
+      cb.addEventListener("change", () => { if (cb.checked) state.done[id] = 1; else delete state.done[id]; save(); refresh(); });
+      const strong = document.createElement("strong"); strong.textContent = line.slice(0, idx + 1);
+      const span = document.createElement("span"); fmt(span, line.slice(idx + 1).trim());
+      const txt = document.createElement("div"); txt.append(strong, document.createTextNode(" "), span);
+      lab.append(cb, txt); li.appendChild(lab); ul.appendChild(li);
+    });
+    det.appendChild(ul); sec.appendChild(det);
+    const a = document.createElement("a"); a.href = "#" + wid; a.setAttribute("role", "listitem"); a.title = "Week " + weekNo + ": " + w.t;
+    a.addEventListener("click", () => { det.open = true; });
+    strip.appendChild(a);
+    weekRefs.push({ id: wid, ids, det, cnt, tag, a });
+    mref.weeks.push(weekRefs.length - 1);
+  });
+  const ms = document.createElement("p"); ms.className = "ms"; ms.textContent = month.ms; sec.appendChild(ms);
+  main.appendChild(sec);
+  const link = document.createElement("a"); link.href = "#m" + (mi + 1);
+  const n = document.createElement("div"); n.className = "n"; n.textContent = month.m.split(":")[0];
+  const d = document.createElement("div"); d.className = "p";
+  const t = document.createElement("div"); t.className = "p"; t.textContent = month.m.split(":")[1].trim();
+  link.append(n, t, d); nav.appendChild(link);
+  mref.link = link; mref.pct = d; monthRefs.push(mref);
+});
+
+function currentWeek() {
+  if (!state.start) return -1;
+  const s = new Date(state.start + "T00:00:00");
+  const diff = Math.floor((Date.now() - s.getTime()) / (7 * 864e5));
+  return diff < 0 ? -1 : Math.min(diff, weekRefs.length - 1);
+}
+
+function refresh() {
+  let all = 0, doneAll = 0;
+  const cw = currentWeek();
+  weekRefs.forEach((w, i) => {
+    let d = 0;
+    w.ids.forEach((id) => {
+      const cb = $(id), on = !!state.done[id];
+      cb.checked = on; $("li-" + id).classList.toggle("done", on);
+      if (on) d++;
+    });
+    all += w.ids.length; doneAll += d;
+    w.cnt.textContent = d + " of " + w.ids.length + " days";
+    w.det.classList.toggle("full", d === w.ids.length);
+    w.a.style.setProperty("--p", Math.round(d / w.ids.length * 100) + "%");
+    w.a.classList.toggle("now", i === cw);
+    w.tag.hidden = i !== cw;
+  });
+  $("total").firstChild.nodeValue = Math.round(doneAll / all * 100) + "%";
+  $("totalDetail").textContent = doneAll + " of " + all + " days done";
+  monthRefs.forEach((m) => {
+    let d = 0, t = 0;
+    m.weeks.forEach((wi) => { weekRefs[wi].ids.forEach((id) => { t++; if (state.done[id]) d++; }); });
+    m.pct.textContent = d + " of " + t + " days";
+  });
+}
+
+// Open the current week, else the first week that is not finished
+function openStart() {
+  const cw = currentWeek();
+  let target = cw;
+  if (target < 0) target = weekRefs.findIndex((w) => w.ids.some((id) => !state.done[id]));
+  if (target < 0) target = 0;
+  weekRefs[target].det.open = true;
+}
+
+// Highlight the month in view
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      const i = Number(e.target.id.slice(1)) - 1;
+      monthRefs.forEach((m, j) => m.link.classList.toggle("active", i === j));
+    }
+  });
+}, { rootMargin: "-20% 0px -70% 0px" });
+document.querySelectorAll(".month").forEach((s) => io.observe(s));
+
+// Start date
+$("start").value = state.start;
+$("start").addEventListener("change", (e) => { state.start = e.target.value; save(); refresh(); });
+
+// Theme
+function applyTheme() {
+  if (state.theme) document.documentElement.setAttribute("data-theme", state.theme);
+  else document.documentElement.removeAttribute("data-theme");
+}
+$("theme").addEventListener("click", () => {
+  const dark = state.theme ? state.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  state.theme = dark ? "light" : "dark"; save(); applyTheme();
+});
+applyTheme();
+
+// Reset
+$("reset").addEventListener("click", () => {
+  if (confirm("Clear all ticked days? This cannot be undone.")) { state.done = {}; save(); refresh(); }
+});
+
+refresh();
+openStart();
+</script>
+</body>
+</html>
