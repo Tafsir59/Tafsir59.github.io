@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software Modeling with UML: Study Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f5f7;--surface:#ffffff;--ink:#16222d;--muted:#51606e;--line:#c9d3db;--accent:#1d5cb8;--accent-ink:#ffffff;--note:#fff4d9;--note-ink:#5a3d00;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1820;--surface:#16222d;--ink:#e6edf3;--muted:#9fb0bf;--line:#2c3c4a;--accent:#6aa5f0;--accent-ink:#0f1820;--note:#3a2f12;--note-ink:#f3dca0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1820;--surface:#16222d;--ink:#e6edf3;--muted:#9fb0bf;--line:#2c3c4a;--accent:#6aa5f0;--accent-ink:#0f1820;--note:#3a2f12;--note-ink:#f3dca0;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
+h2{font-size:1.8rem;font-weight:600;padding-top:.4em;border-top:2px solid var(--ink)}
+h3{font-size:1.15rem;font-weight:600;margin-top:1.6em}
+p,li{max-width:68ch}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:2.5rem;max-width:1100px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+nav{position:sticky;top:1.5rem;align-self:start;font-size:.95rem}
+nav b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:1.05rem;margin-bottom:.6rem}
+nav a{display:block;padding:.3rem 0 .3rem .7rem;border-left:3px solid var(--line);color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink);border-left-color:var(--accent)}
+section{margin-top:3rem}
+.lede{font-size:1.15rem;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);padding:1rem 1.25rem;margin:1rem 0}
+.note{background:var(--note);color:var(--note-ink);border-left:4px solid var(--note-ink);padding:.7rem 1rem;margin:1rem 0;max-width:68ch}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.scroll{overflow-x:auto}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+pre{background:var(--surface);border:1px solid var(--line);padding:1rem;overflow-x:auto;margin:1rem 0}
+.cls{display:inline-block;min-width:150px;background:var(--surface);border:2px solid var(--ink);text-align:center;margin:.3rem .6rem .3rem 0;vertical-align:top}
+.cls div{padding:.25rem .6rem}
+.cls div+div{border-top:2px solid var(--ink);text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.demo{background:var(--surface);border:2px solid var(--ink);padding:1.25rem;margin:1rem 0}
+.lamps{display:flex;gap:.6rem;margin:.8rem 0}
+.lamp{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);opacity:.25}
+.lamp.on{opacity:1}
+#lr{background:#d32f2f}#ly{background:#f2b900}#lg{background:#2e9e4f}
+button{font:600 1rem "IBM Plex Sans",sans-serif;background:var(--accent);color:var(--accent-ink);border:0;padding:.6rem 1rem;cursor:pointer;margin-right:.5rem}
+button.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+#log{color:var(--muted);min-height:3em;margin:.6rem 0 0}
+.fig{margin:1rem 0;background:var(--surface);border:1px solid var(--line);padding:.6rem;overflow-x:auto}.fig svg{display:block;width:100%;min-width:560px;max-width:680px;height:auto;margin:0 auto}.fig figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.3rem}
+svg .bx{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}svg .ln{fill:none;stroke:var(--ink);stroke-width:1.5}svg .ds{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}svg .fr{fill:none;stroke:var(--ink);stroke-width:1.5}svg .fl{fill:var(--ink);stroke:var(--ink)}svg text{fill:var(--ink);font:12px 'IBM Plex Sans',sans-serif}svg .t{text-anchor:middle}svg .e{text-anchor:end}svg .sm{font-size:11px}svg .b{font-weight:600}
+footer{margin-top:4rem;color:var(--muted);font-size:.9rem}
+@media (max-width:800px){.wrap{display:block}nav{position:static;margin-bottom:2rem;display:flex;flex-wrap:wrap;gap:.3rem .8rem}nav b{width:100%}nav a{border-left:0;border-bottom:2px solid var(--line);padding:.2rem 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width='0' height='0' style='position:absolute' aria-hidden='true'><defs>
+<marker id='ao' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M1 1L9 5L1 9' style='fill:none;stroke:var(--ink);stroke-width:1.5'/></marker>
+<marker id='af' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M0 1L10 5L0 9z' style='fill:var(--ink)'/></marker>
+<marker id='tri' viewBox='0 0 12 12' refX='11' refY='6' markerWidth='13' markerHeight='13' orient='auto'><path d='M1 1L11 6L1 11z' style='fill:var(--surface);stroke:var(--ink);stroke-width:1.3'/></marker>
+<marker id='dh' viewBox='0 0 14 10' refX='0' refY='5' markerWidth='14' markerHeight='10' orient='auto'><path d='M0 5L7 1L14 5L7 9z' style='fill:var(--surface);stroke:var(--ink);stroke-width:1.3'/></marker>
+<marker id='dk' viewBox='0 0 14 10' refX='0' refY='5' markerWidth='14' markerHeight='10' orient='auto'><path d='M0 5L7 1L14 5L7 9z' style='fill:var(--ink);stroke:var(--ink)'/></marker>
+<g id='act'><circle class='bx' cx='0' cy='9' r='8'/><path class='ln' d='M0 17V45M-14 27H14M0 45L-12 65M0 45L12 65'/></g>
+</defs></svg>
+<div class="wrap">
+<nav aria-label="Sections">
+<b>UML study guide</b>
+<a href="#usecase">Use case diagrams</a>
+<a href="#package">Package diagrams</a>
+<a href="#class">Class diagrams</a>
+<a href="#sequence">Sequence diagrams</a>
+<a href="#advanced">Advanced use cases</a>
+<a href="#state">State diagrams</a>
+<a href="#activity">Activity diagrams</a>
+<a href="#compare">Which diagram?</a>
+</nav>
+<main>
+<header>
+<h1>Software modeling with UML</h1>
+<p class="lede">A walk through the core UML diagrams: what each one shows, how to read its notation, and when to use it. Based on the lecture slides, which draw on Lethbridge and Laganière, <em>Object-Oriented Software Engineering</em> (2005).</p>
+</header>
+
+<section id="usecase">
+<h2>Use case diagrams</h2>
+<p>A use case diagram shows <strong>what a system does for the people and systems around it</strong>. It does not show how the system does it.</p>
+<ul>
+<li><strong>Actor</strong>: a stick figure outside the system boundary (Customer, Shipping Company).</li>
+<li><strong>Use case</strong>: an oval inside the boundary naming one goal (PlaceOrder, CancelOrder, ShipProduct).</li>
+<li><strong>System boundary</strong>: the rectangle with the system name, e.g. “Mail order system”.</li>
+<li><strong>Communication relationship</strong>: a plain line joining an actor to a use case.</li>
+</ul>
+<figure class='fig'><svg viewBox='0 0 640 300' role='img' aria-label='Use case diagram of a mail order system'><rect class='bx' x='170' y='8' width='300' height='284'/><text class='t b' x='320' y='30'>Mail order system</text><ellipse class='bx' cx='250' cy='70' rx='70' ry='22'/><text class='t' x='250' y='74'>PlaceOrder</text><ellipse class='bx' cx='250' cy='125' rx='70' ry='22'/><text class='t' x='250' y='129'>CancelOrder</text><ellipse class='bx' cx='250' cy='180' rx='70' ry='22'/><text class='t' x='250' y='184'>CheckOrderStatus</text><ellipse class='bx' cx='250' cy='235' rx='70' ry='22'/><text class='t' x='250' y='239'>SendCatalog</text><ellipse class='bx' cx='395' cy='150' rx='60' ry='22'/><text class='t' x='395' y='154'>ShipProduct</text><path class='ln' d='M74 135L180 70M74 135L180 125M74 135L180 180M74 135L180 235M455 150L546 100M440 165L546 220'/><use href='#act' x='60' y='105'/><text class='t' x='60' y='188'>Customer</text><use href='#act' x='560' y='70'/><text class='t' x='560' y='153'>Shipping Company</text><use href='#act' x='560' y='190'/><text class='t' x='560' y='273'>Dispatcher</text></svg><figcaption>Actors sit outside the boundary; each oval is a use case; plain lines are communication relationships.</figcaption></figure>
+<h3>Describing a use case</h3>
+<div class="box">
+<strong>Use case: PayVAT</strong> (ID: UC1)<br>
+<strong>Actors:</strong> Company, Government<br>
+<strong>Preconditions:</strong> It is the end of a business quarter.<br>
+<strong>Flow of events:</strong> 1. The company starts the use case. 2. The system works out the VAT owed. 3. The system sends an electronic payment to the Government.<br>
+<strong>Postconditions:</strong> The Government receives the correct amount of VAT.
+</div>
+<h3>Branching, two ways</h3>
+<ul>
+<li><strong>Branch in the normal process:</strong> an “If” step inside the main flow, e.g. in ManageBasket, “If the Customer selects delete item, the system removes the item”.</li>
+<li><strong>Branch that can happen any time:</strong> an alternative flow, often an exception, e.g. “At any time the Customer may leave the system”. It usually leaves the internal state unchanged.</li>
+</ul>
+<h3>Loops</h3>
+<p>Use <em>For</em> and <em>While</em> sparingly. FindProduct uses “For each product found”, and ShowCompanyDetails uses “While the Customer is browsing” to play music and show a banner ad.</p>
+</section>
+
+<section id="package">
+<h2>Package diagrams</h2>
+<p>A <strong>package</strong> groups related elements (classes or other packages). A <strong>dependency</strong> is a dashed arrow from A to B. It means A relies on functionality in B, so changing B may affect A.</p>
+<p>Example: <code>AddressBookView</code> and <code>AddressBookControl</code> depend on <code>AddressBookModel</code>, and view and control depend on each other.</p>
+<figure class='fig'><svg viewBox='0 0 480 290' role='img' aria-label='Package diagram of the address book'><rect class='bx' x='150' y='10' width='60' height='12'/><rect class='bx' x='150' y='22' width='180' height='50'/><text class='t sm' x='240' y='41'>«subsystem»</text><text class='t b' x='240' y='60'>AddressBookView</text><rect class='bx' x='150' y='110' width='60' height='12'/><rect class='bx' x='150' y='122' width='180' height='50'/><text class='t sm' x='240' y='141'>«subsystem»</text><text class='t b' x='240' y='160'>AddressBookControl</text><rect class='bx' x='150' y='210' width='60' height='12'/><rect class='bx' x='150' y='222' width='180' height='50'/><text class='t sm' x='240' y='241'>«subsystem»</text><text class='t b' x='240' y='260'>AddressBookModel</text><path class='ds' d='M200 72V120' marker-end='url(#ao)'/><path class='ds' d='M280 122V74' marker-end='url(#ao)'/><path class='ds' d='M240 172V220' marker-end='url(#ao)'/><path class='ds' d='M330 47H410V247H332' marker-end='url(#ao)'/></svg><figcaption>Dashed arrows are dependencies: the tail package relies on the head package.</figcaption></figure>
+</section>
+
+<section id="class">
+<h2>Class diagrams</h2>
+<h3>Classes</h3>
+<p>A class box has up to three compartments: name, attributes, operations. Operations are written <code>operationName(parameterName: parameterType): returnType</code>. A <code>+</code> marks public and a <code>-</code> marks private.</p>
+<div class="cls"><div>Rectangle</div></div>
+<div class="cls"><div>Rectangle</div><div>- height<br>- width</div><div>+ getArea(): int<br>+ resize(int,int)</div></div>
+
+<h3>Associations and multiplicity</h3>
+<p>An association shows how <strong>instances</strong> of two classes are related or collaborate. Multiplicity symbols sit at each end. In code, the link could be any interaction: objects created by another object, passed as parameters, and so on.</p>
+<div class="scroll"><table>
+<tr><th>Diagram</th><th>Reads as</th></tr>
+<tr><td>Employee * — 1 Company</td><td>Many employees work for one company.</td></tr>
+<tr><td>AdministrativeAssistant * — 1..* Manager</td><td>An assistant has at least one manager.</td></tr>
+<tr><td>Office 0..1 — * Employee</td><td>An employee has no office or one office.</td></tr>
+<tr><td>Person 0,3..8 — * BoardOfDirectors</td><td>A person sits on none, or on 3 to 8, boards.</td></tr>
+</table></div>
+<ul>
+<li><strong>Labels:</strong> the association name goes in the middle (worksFor), roles go near the classes (supervisor, boardMember).</li>
+<li><strong>Reflexive:</strong> a class can link to itself, e.g. Course with prerequisite and successor roles.</li>
+<li><strong>Direction:</strong> associations are bi-directional by default. An arrow limits it: Day → Note means Day objects refer to Note objects.</li>
+</ul>
+
+<figure class='fig'><svg viewBox='0 0 640 175' role='img' aria-label='Association, multiplicity, directed and reflexive association examples'><rect class='bx' x='10' y='12' width='110' height='34'/><text class='t' x='65' y='34'>Employee</text><rect class='bx' x='500' y='12' width='110' height='34'/><text class='t' x='555' y='34'>Company</text><path class='ln' d='M120 29H500'/><text x='126' y='24'>*</text><text class='e' x='494' y='24'>1</text><text class='t sm' x='310' y='22'>worksFor</text><rect class='bx' x='10' y='62' width='110' height='34'/><text class='t' x='65' y='84'>Office</text><rect class='bx' x='500' y='62' width='110' height='34'/><text class='t' x='555' y='84'>Employee</text><path class='ln' d='M120 79H500'/><text x='124' y='74'>0..1</text><text class='e' x='494' y='74'>*</text><text class='t sm' x='310' y='72'>allocatedTo ►</text><rect class='bx' x='10' y='118' width='90' height='34'/><text class='t' x='55' y='140'>Day</text><rect class='bx' x='220' y='118' width='90' height='34'/><text class='t' x='265' y='140'>Note</text><path class='ln' d='M100 135H218' marker-end='url(#ao)'/><text x='106' y='130'>1</text><text class='e' x='212' y='130'>*</text><rect class='bx' x='440' y='122' width='110' height='34'/><text class='t' x='495' y='144'>Course</text><path class='ln' d='M520 122V104H600V139H552' marker-end='url(#ao)'/><text class='t sm' x='560' y='98'>prerequisite</text></svg><figcaption>Top to bottom: multiplicity and a labelled association; a directed association (Day refers to Note); a reflexive association on Course.</figcaption></figure>
+<h3>Aggregation and composition</h3>
+<div class="cols">
+<div class="box"><strong>Aggregation (hollow diamond)</strong><br>A part-whole relationship where parts <em>may be shared</em>. The aggregate has the part as a field.
+<pre>Address a = new Address();
+Order o1 = new Order(a);
+Order o2 = new Order(a); // shared</pre></div>
+<div class="box"><strong>Composition (filled diamond)</strong><br>A strong aggregation where parts <em>cannot be shared</em>. The whole creates its parts and exposes no getters for them.
+<pre>class Building {
+  private Room livingRoom;
+  Building() {
+    livingRoom = new Room();
+  }
+}</pre></div>
+</div>
+
+<figure class='fig'><svg viewBox='0 0 640 100' role='img' aria-label='Aggregation and composition notation'><rect class='bx' x='10' y='12' width='100' height='34'/><text class='t' x='60' y='34'>Order</text><rect class='bx' x='190' y='12' width='100' height='34'/><text class='t' x='240' y='34'>Address</text><path class='ln' d='M110 29H190' marker-start='url(#dh)'/><text x='150' y='24' class='t'>*</text><text x='186' y='24' class='e'>1</text><text class='t sm' x='150' y='75'>Aggregation: parts may be shared</text><rect class='bx' x='350' y='12' width='100' height='34'/><text class='t' x='400' y='34'>Building</text><rect class='bx' x='530' y='12' width='100' height='34'/><text class='t' x='580' y='34'>Room</text><path class='ln' d='M450 29H530' marker-start='url(#dk)'/><text x='500' y='24' class='t'>1</text><text x='526' y='24' class='e'>*</text><text class='t sm' x='490' y='75'>Composition: parts not shared</text></svg><figcaption>Hollow diamond = aggregation, filled diamond = composition. The diamond sits on the “whole” side.</figcaption></figure>
+<figure class='fig'><svg viewBox='0 0 640 190' role='img' aria-label='Generalization and interface realization'><rect class='bx' x='120' y='10' width='100' height='34'/><text class='t' x='170' y='32'>Animal</text><rect class='bx' x='20' y='130' width='120' height='34'/><text class='t' x='80' y='152'>AquaticAnimal</text><rect class='bx' x='180' y='130' width='110' height='34'/><text class='t' x='235' y='152'>LandAnimal</text><path class='ln' d='M80 130L155 46' marker-end='url(#tri)'/><path class='ln' d='M235 130L185 46' marker-end='url(#tri)'/><text class='sm' x='200' y='92'>habitat</text><rect class='bx' x='380' y='8' width='150' height='72'/><text class='t sm' x='455' y='24'>«interface»</text><text class='t b' x='455' y='40'>Cashier</text><path class='ln' d='M380 48H530'/><text class='sm' x='388' y='62'>withdraw</text><text class='sm' x='388' y='75'>deposit</text><rect class='bx' x='340' y='130' width='100' height='34'/><text class='t' x='390' y='152'>Employee</text><rect class='bx' x='520' y='130' width='100' height='34'/><text class='t' x='570' y='152'>ATM</text><path class='ds' d='M390 130L430 82' marker-end='url(#tri)'/><path class='ds' d='M570 130L480 82' marker-end='url(#tri)'/></svg><figcaption>Left: generalization (hollow triangle points to the superclass, labelled by its discriminator). Right: two unrelated classes implement one interface.</figcaption></figure>
+<h3>Generalization and interfaces</h3>
+<ul>
+<li><strong>Generalization:</strong> specialising a superclass into subclasses. A labelled group (the discriminator, such as habitat or typeOfFood) states the criterion. In code this is inheritance.</li>
+<li><strong>Interface:</strong> a portion of the visible behaviour of a set of objects. An ATM and an Employee are unrelated, but both can implement a <code>Cashier</code> interface (withdraw, deposit) and play the same role.</li>
+</ul>
+</section>
+
+<section id="sequence">
+<h2>Sequence diagrams</h2>
+<p>A class diagram does not say how objects collaborate to realize a use case. A sequence diagram does.</p>
+<figure class='fig'><svg viewBox='0 0 640 250' role='img' aria-label='Sequence diagram of requestToRegister'><rect class='bx' x='10' y='8' width='100' height='26'/><text class='t' x='60' y='25'>:GUI</text><rect class='bx' x='190' y='8' width='100' height='26'/><text class='t' x='240' y='25'>:CourseSection</text><rect class='bx' x='370' y='85' width='100' height='26'/><text class='t' x='420' y='102'>:Registration</text><rect class='bx' x='530' y='8' width='100' height='26'/><text class='t' x='580' y='25'>:Student</text><path class='ds' d='M60 34V240M240 34V240M420 111V240M580 34V240'/><rect class='bx' x='55' y='60' width='10' height='130'/><rect class='bx' x='235' y='70' width='10' height='125'/><rect class='bx' x='415' y='111' width='10' height='70'/><rect class='bx' x='575' y='130' width='10' height='30'/><path class='ln' d='M65 70H233' marker-end='url(#af)'/><text class='t sm' x='150' y='64'>requestToRegister</text><path class='ds' d='M245 98H368' marker-end='url(#ao)'/><text class='t sm' x='307' y='92'>create</text><path class='ln' d='M425 130H573' marker-end='url(#af)'/><text class='t sm' x='500' y='124'>addToSchedule</text><path class='ln' d='M415 170H247' marker-end='url(#af)'/><text class='t sm' x='330' y='164'>addToRegistrationList</text></svg><figcaption>Basic interaction during requestToRegister(): boxes on lifelines are method executions; the dashed arrow creates an object.</figcaption></figure>
+<ul>
+<li>Each object has a vertical lifeline. A rectangle on it is a method execution.</li>
+<li>Arrows are messages. A dashed arrow marks creation.</li>
+<li>Example: during <code>requestToRegister()</code>, CourseSection creates a Registration, which calls <code>addToSchedule</code> on Student and <code>addToRegistrationList</code> back on CourseSection.</li>
+<li>Check each message against the class diagram: the receiving class must have that operation, and the classes must be associated.</li>
+</ul>
+<h3>Optional, alternative and repeated interactions</h3>
+<figure class='fig'><svg viewBox='0 0 640 280' role='img' aria-label='Sequence diagram with an opt frame'><rect class='bx' x='10' y='8' width='80' height='26'/><text class='t' x='50' y='25'>:GUI</text><rect class='bx' x='140' y='8' width='120' height='26'/><text class='t' x='200' y='25'>:CourseSection</text><rect class='bx' x='330' y='8' width='140' height='26'/><text class='t' x='400' y='25'>aStudent:Student</text><rect class='bx' x='520' y='8' width='100' height='26'/><text class='t' x='570' y='25'>:Course</text><path class='ds' d='M50 34V275M200 34V275M400 34V275M570 34V275'/><path class='ln' d='M50 55H198' marker-end='url(#af)'/><text class='t sm' x='125' y='49'>requestToRegister</text><path class='ln' d='M200 85H568' marker-end='url(#af)'/><text class='t sm' x='385' y='79'>prereq := getPrerequisite</text><path class='ln' d='M200 115H398' marker-end='url(#af)'/><text class='t sm' x='300' y='109'>hasPassedCourse(prereq)</text><rect class='fr' x='110' y='135' width='350' height='95'/><rect class='bx' x='110' y='135' width='36' height='16'/><text class='sm' x='117' y='147'>opt</text><text class='sm' x='120' y='170'>[hasPrerequisite]</text><path class='ln' d='M200 195H398' marker-end='url(#af)'/><text class='t sm' x='300' y='189'>create Registration, addToSchedule</text><path class='ds' d='M200 255H52' marker-end='url(#ao)'/></svg><figcaption>opt frame: the steps inside run only if [hasPrerequisite] is true.</figcaption></figure>
+<figure class='fig'><svg viewBox='0 0 640 270' role='img' aria-label='Sequence diagram with an alt frame'><rect class='bx' x='50' y='8' width='100' height='26'/><text class='t' x='100' y='25'>sender</text><rect class='bx' x='250' y='8' width='100' height='26'/><text class='t' x='300' y='25'>receiver1</text><rect class='bx' x='450' y='8' width='100' height='26'/><text class='t' x='500' y='25'>receiver2</text><path class='ds' d='M100 34V265M300 34V265M500 34V265'/><rect class='fr' x='40' y='55' width='560' height='200'/><rect class='bx' x='40' y='55' width='34' height='16'/><text class='sm' x='47' y='67'>alt</text><path class='ds' d='M40 135H600M40 195H600'/><text class='sm' x='48' y='86'>[condition1]</text><text class='sm' x='48' y='152'>[condition2]</text><text class='sm' x='48' y='212'>[else]</text><path class='ln' d='M100 95H298' marker-end='url(#af)'/><text class='t sm' x='200' y='89'>message1</text><path class='ln' d='M100 118H498' marker-end='url(#af)'/><text class='t sm' x='300' y='112'>message2</text><path class='ln' d='M100 165H298' marker-end='url(#af)'/><text class='t sm' x='200' y='159'>message3</text><path class='ln' d='M100 230H498' marker-end='url(#af)'/><text class='t sm' x='300' y='224'>message4</text></svg><figcaption>alt frame: exactly one compartment runs, chosen by its guard.</figcaption></figure>
+<figure class='fig'><svg viewBox='0 0 640 190' role='img' aria-label='Sequence diagram with a loop frame'><rect class='bx' x='60' y='8' width='100' height='26'/><text class='t' x='110' y='25'>:Bill</text><rect class='bx' x='280' y='8' width='100' height='26'/><text class='t' x='330' y='25'>:Purchase</text><rect class='bx' x='470' y='8' width='100' height='26'/><text class='t' x='520' y='25'>:Item</text><path class='ds' d='M110 34V185M330 34V185M520 34V185'/><path class='ln' d='M10 55H108' marker-end='url(#af)'/><text class='t sm' x='60' y='49'>computeTotal</text><rect class='fr' x='60' y='75' width='540' height='95'/><rect class='bx' x='60' y='75' width='40' height='16'/><text class='sm' x='67' y='87'>loop</text><text class='sm' x='108' y='87'>[0..numPurchases]</text><path class='ln' d='M110 118H328' marker-end='url(#af)'/><text class='t sm' x='220' y='112'>getSubtotal</text><path class='ln' d='M330 148H518' marker-end='url(#af)'/><text class='t sm' x='425' y='142'>getUnitPrice</text></svg><figcaption>loop frame: Bill asks every Purchase for its subtotal, and each Purchase asks its Item for the unit price.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Frame</th><th>Meaning</th><th>Slide example</th></tr>
+<tr><td><code>opt</code></td><td>Runs only if the guard is true</td><td>[hasPrerequisite]: create Registration</td></tr>
+<tr><td><code>alt</code></td><td>Alternatives such as [condition1], [condition2], [else]</td><td>Generic sender and receivers</td></tr>
+<tr><td><code>loop</code></td><td>Repeats the interaction</td><td>Bill computes a total by asking each Purchase for getSubtotal, which asks Item for getUnitPrice</td></tr>
+</table></div>
+</section>
+
+<section id="advanced">
+<h2>Advanced use case features</h2>
+<p>The “Open file” example shows how use cases relate.</p>
+<figure class='fig'><svg viewBox='0 0 640 330' role='img' aria-label='Use case generalization, extend and include for Open file'><use href='#act' x='40' y='40'/><text class='t' x='40' y='122'>Ordinary User</text><use href='#act' x='40' y='200'/><text class='t' x='40' y='282'>System Administrator</text><path class='ln' d='M40 198V130' marker-end='url(#tri)'/><ellipse class='bx' cx='300' cy='45' rx='75' ry='24'/><text class='t' x='300' y='49'>Open file</text><ellipse class='bx' cx='200' cy='160' rx='95' ry='24'/><text class='t' x='200' y='164'>Open file by typing name</text><ellipse class='bx' cx='450' cy='160' rx='85' ry='24'/><text class='t' x='450' y='164'>Open file by browsing</text><ellipse class='bx' cx='200' cy='285' rx='100' ry='26'/><text class='t' x='200' y='282'>Attempt to open file</text><text class='t' x='200' y='296'>that does not exist</text><ellipse class='bx' cx='450' cy='285' rx='70' ry='24'/><text class='t' x='450' y='289'>Browse for file</text><path class='ln' d='M54 70L225 47'/><path class='ln' d='M215 137L275 68' marker-end='url(#tri)'/><path class='ln' d='M440 137L335 67' marker-end='url(#tri)'/><path class='ds' d='M200 259V186' marker-end='url(#ao)'/><text class='sm' x='208' y='228'>«extend»</text><path class='ds' d='M450 184V259' marker-end='url(#ao)'/><text class='sm' x='458' y='228'>«include»</text></svg><figcaption>Hollow triangles are generalizations. «extend» points at the use case being extended; «include» points at the included use case.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Relationship</th><th>Use it when</th><th>Example</th></tr>
+<tr><td><strong>Generalization</strong></td><td>A child use case refines an abstract step of the parent</td><td>Open file by typing name and Open file by browsing specialise Open file</td></tr>
+<tr><td><strong>«extend»</strong></td><td>A branching flow is complex or used in more than one use case</td><td>Attempt to open file that does not exist extends Open file by typing name. It resumes at step 4.</td></tr>
+<tr><td><strong>«include»</strong></td><td>Part of the normal flow is complex or reused</td><td>Open file by browsing includes Browse for file</td></tr>
+</table></div>
+<p>Actors can be specialised too: a System Administrator is an Ordinary User and so can do everything an ordinary user does.</p>
+<div class="note"><strong>Tip:</strong> the arrow for «extend» points to the base use case, and the arrow for «include» points to the included use case.</div>
+</section>
+
+<section id="state">
+<h2>State diagrams</h2>
+<p>A state diagram describes an automaton, either a requirement (tic-tac-toe: XTurn, OTurn, XWin, OWin, Tie) or the inner workings of a class.</p>
+<ul>
+<li><strong>State:</strong> a rounded rectangle. An object is in exactly one state at a time.</li>
+<li><strong>Start state:</strong> a black circle. <strong>End state:</strong> a circle with a ring.</li>
+<li><strong>Transition:</strong> an instantaneous change of state, labelled <code>trigger [guard] / action</code>. The trigger can be a signal, an event, a condition change or elapsed time.</li>
+<li><strong>Behaviours inside a state:</strong> <code>entry/</code> runs on entering, <code>exit/</code> on leaving, and <code>do/</code> starts after entry and runs until it finishes or the state is exited.</li>
+</ul>
+<figure class='fig'><svg viewBox='0 0 560 250' role='img' aria-label='Tic-tac-toe state diagram'><circle class='fl' cx='30' cy='60' r='9'/><rect class='bx' x='90' y='35' width='110' height='50' rx='18'/><text class='t' x='145' y='65'>XTurn</text><rect class='bx' x='90' y='165' width='110' height='50' rx='18'/><text class='t' x='145' y='195'>OTurn</text><path class='ln' d='M39 60H88' marker-end='url(#ao)'/><path class='ln' d='M120 85V163' marker-end='url(#ao)'/><path class='ln' d='M170 165V87' marker-end='url(#ao)'/><path class='ln' d='M200 55L452 55' marker-end='url(#ao)'/><path class='ln' d='M200 75L452 118' marker-end='url(#ao)'/><path class='ln' d='M200 180L452 132' marker-end='url(#ao)'/><path class='ln' d='M200 195L452 195' marker-end='url(#ao)'/><circle class='bx' cx='470' cy='55' r='14'/><circle class='fl' cx='470' cy='55' r='8'/><text class='t' x='470' y='30'>XWin</text><circle class='bx' cx='470' cy='125' r='14'/><circle class='fl' cx='470' cy='125' r='8'/><text class='t' x='470' y='100'>Tie</text><circle class='bx' cx='470' cy='195' r='14'/><circle class='fl' cx='470' cy='195' r='8'/><text class='t' x='470' y='170'>OWin</text></svg><figcaption>Requirements-level state diagram: black dot = start, ringed dots = end states.</figcaption></figure>
+<figure class='fig'><svg viewBox='0 0 640 130' role='img' aria-label='States with entry, exit and do behaviours'><rect class='bx' x='10' y='20' width='170' height='76' rx='16'/><text class='t b' x='95' y='42'>Waiting for User Input</text><path class='ln' d='M10 52H180'/><text class='sm' x='24' y='72'>entry / welcome</text><text class='sm' x='24' y='88'>exit / thanks</text><rect class='bx' x='260' y='45' width='130' height='34' rx='14'/><text class='t' x='325' y='67'>ProposeSelection</text><rect class='bx' x='490' y='20' width='140' height='76' rx='16'/><text class='t b' x='560' y='42'>MusicPlaying</text><path class='ln' d='M490 52H630'/><text class='sm' x='504' y='72'>do / play</text><text class='sm' x='504' y='88'>chosen selection</text><path class='ln' d='M390 55H488' marker-end='url(#ao)'/><text class='t sm' x='440' y='49'>press button</text><path class='ln' d='M490 73H392' marker-end='url(#ao)'/></svg><figcaption>Compartments hold entry, exit and do behaviours; an arrow label has the form trigger [guard] / action.</figcaption></figure>
+<div class="demo">
+<strong>Try it: traffic light with time-outs</strong>
+<p style="margin:.3rem 0">Press the button to let time pass and watch the transition fire.</p>
+<div class="lamps" role="img" aria-label="Traffic light"><div class="lamp" id="lr"></div><div class="lamp" id="ly"></div><div class="lamp" id="lg"></div></div>
+<div>Current state: <strong id="st">RedLight</strong></div>
+<p id="log" aria-live="polite">Start state: RedLight.</p>
+<button id="adv">Let time pass</button><button id="rst" class="alt">Reset</button>
+</div>
+</section>
+
+<section id="activity">
+<h2>Activity diagrams</h2>
+<p>An activity diagram models a process or algorithm. Its strength is showing <strong>concurrent activities</strong>.</p>
+<ul>
+<li><strong>Decision diamonds</strong> with guards such as [hasPrereqs] and [doesNotHavePrereqs] split the flow.</li>
+<li><strong>Fork:</strong> one incoming transition, several outgoing. Execution splits into concurrent threads.</li>
+<li><strong>Join:</strong> several incoming, one outgoing. It waits until every incoming transition has occurred.</li>
+<li><strong>Rendezvous:</strong> several incoming and several outgoing. All incoming must occur before the outgoing ones may.</li>
+<li><strong>Swimlanes:</strong> columns that show which class (e.g. Student or CourseSection) is responsible for each activity.</li>
+</ul>
+<p>Example: after “Receive course registration request”, one thread checks prerequisites (and special permission) while another verifies the course is not full. Registration completes only when both finish.</p>
+<figure class='fig'><svg viewBox='0 0 640 450' role='img' aria-label='Activity diagram with swimlanes, fork and join'><rect class='fr' x='10' y='8' width='620' height='432'/><path class='ln' d='M320 8V440M10 34H630'/><text class='t b' x='165' y='26'>Student</text><text class='t b' x='475' y='26'>CourseSection</text><circle class='fl' cx='490' cy='52' r='8'/><path class='ln' d='M490 60V74' marker-end='url(#ao)'/><rect class='bx' x='400' y='76' width='180' height='40' rx='14'/><text class='t' x='490' y='94'>Receive course</text><text class='t' x='490' y='108'>registration request</text><path class='ln' d='M490 116V136' marker-end='url(#ao)'/><rect class='fl' x='150' y='136' width='400' height='5'/><path class='ln' d='M160 141V158' marker-end='url(#ao)'/><rect class='bx' x='100' y='160' width='120' height='34' rx='14'/><text class='t' x='160' y='181'>Check prerequisites</text><path class='ln' d='M160 194V207' marker-end='url(#ao)'/><path class='bx' d='M160 207L172 219L160 231L148 219z'/><path class='ln' d='M148 219H75V252' marker-end='url(#ao)'/><text class='sm' x='14' y='212'>[doesNotHavePrereqs]</text><path class='ln' d='M172 219H280V345' marker-end='url(#ao)'/><text class='sm' x='186' y='213'>[hasPrereqs]</text><rect class='bx' x='20' y='254' width='110' height='38' rx='14'/><text class='t' x='75' y='270'>Check special</text><text class='t' x='75' y='284'>permission</text><path class='ln' d='M75 292V305' marker-end='url(#ao)'/><path class='bx' d='M75 305L87 317L75 329L63 317z'/><path class='ln' d='M87 317H210V345' marker-end='url(#ao)'/><text class='sm' x='94' y='311'>[hasPermission]</text><path class='ln' d='M75 329V366' marker-end='url(#ao)'/><text class='sm' x='84' y='352'>[noPermission]</text><circle class='bx' cx='75' cy='378' r='11'/><circle class='fl' cx='75' cy='378' r='6'/><path class='ln' d='M490 141V158' marker-end='url(#ao)'/><rect class='bx' x='430' y='160' width='120' height='40' rx='14'/><text class='t' x='490' y='178'>Verify course</text><text class='t' x='490' y='192'>not full</text><path class='ln' d='M490 200V207' marker-end='url(#ao)'/><path class='bx' d='M490 207L502 219L490 231L478 219z'/><path class='ln' d='M490 231V345' marker-end='url(#ao)'/><text class='sm' x='496' y='290'>[notFull]</text><path class='ln' d='M502 219H590V250' marker-end='url(#ao)'/><text class='sm' x='536' y='212'>[full]</text><circle class='bx' cx='590' cy='262' r='11'/><circle class='fl' cx='590' cy='262' r='6'/><rect class='fl' x='190' y='345' width='360' height='5'/><path class='ln' d='M450 350V368' marker-end='url(#ao)'/><rect class='bx' x='380' y='370' width='140' height='36' rx='14'/><text class='t' x='450' y='386'>Complete</text><text class='t' x='450' y='399'>registration</text><path class='ln' d='M450 406V416' marker-end='url(#ao)'/><circle class='bx' cx='450' cy='428' r='11'/><circle class='fl' cx='450' cy='428' r='6'/></svg><figcaption>Swimlanes show who does what. The thick bars are a fork (one in, many out) and a join (waits for all incoming flows); diamonds are decisions.</figcaption></figure>
+</section>
+
+<section id="compare">
+<h2>Which diagram should I use?</h2>
+<div class="scroll"><table>
+<tr><th>Diagram</th><th>Answers the question</th></tr>
+<tr><td>Use case</td><td>Who uses the system and for what goals?</td></tr>
+<tr><td>Package</td><td>How is the system grouped, and what depends on what?</td></tr>
+<tr><td>Class</td><td>What are the classes, and how are they related?</td></tr>
+<tr><td>Sequence</td><td>How do objects collaborate, in what order, to realize one use case?</td></tr>
+<tr><td>State</td><td>How does one object or system change state over time?</td></tr>
+<tr><td>Activity</td><td>What are the steps of a process, and which can run in parallel?</td></tr>
+</table></div>
+</section>
+<footer>Source: “Software Modeling – UML” lecture slides. Material from Lethbridge and Laganière, 2005.</footer>
+</main>
+</div>
+<script>
+(function(){
+var S=[
+{n:"RedLight",l:"lr",t:"after(30s)"},
+{n:"GreenLight",l:"lg",t:"after(25s)"},
+{n:"YellowLight",l:"ly",t:"after(5s)"}];
+var i=0;
+function show(msg){
+["lr","ly","lg"].forEach(function(id){document.getElementById(id).classList.remove("on")});
+document.getElementById(S[i].l).classList.add("on");
+document.getElementById("st").textContent=S[i].n;
+document.getElementById("log").textContent=msg;
+}
+document.getElementById("adv").onclick=function(){
+var from=S[i];i=(i+1)%3;
+show("Transition "+from.t+": "+from.n+" → "+S[i].n+".");
+};
+document.getElementById("rst").onclick=function(){i=0;show("Start state: RedLight.")};
+show("Start state: RedLight.");
+})();
+</script>
+</body>
+</html>
