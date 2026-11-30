@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AM Modulation Simulator</title>
+<style>
+:root{--bg:#f3f6f8;--panel:#fff;--ink:#14232e;--mute:#5d6f7c;--line:#d5dde3;--msg:#1d6fa5;--car:#8a98a3;--am:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171d;--panel:#16232c;--ink:#e6eef3;--mute:#93a5b1;--line:#2a3b47;--msg:#5bb4ec;--car:#6f8290;--am:#fb923c}}
+:root[data-theme="dark"]{--bg:#0e171d;--panel:#16232c;--ink:#e6eef3;--mute:#93a5b1;--line:#2a3b47;--msg:#5bb4ec;--car:#6f8290;--am:#fb923c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.45}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}
+p.sub{margin:0 0 16px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:260px 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+label{display:flex;justify-content:space-between;font-size:.9rem;margin-top:12px}
+label:first-child{margin-top:0}
+input[type=range]{width:100%}
+output{font-variant-numeric:tabular-nums;font-weight:600}
+canvas{width:100%;height:170px;display:block;margin-bottom:10px}
+.cap{font-size:.85rem;color:var(--mute);margin:0 0 4px}
+.cap b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+td{padding:5px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+button{margin-top:12px;width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--msg);outline-offset:2px}
+.state{font-weight:600}
+.log{overflow-x:auto}
+th{text-align:left;font-size:.8rem;color:var(--mute);padding:4px 8px 4px 0}
+.log td{text-align:left;font-weight:400;padding:4px 8px 4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>AM modulation simulator</h1>
+<p class="sub">Change the message and carrier, then read V<sub>max</sub> and V<sub>min</sub> off the envelope as you would on an oscilloscope.</p>
+<div class="grid">
+<section class="panel" aria-label="Controls">
+<label>Message frequency f<sub>m</sub> <output id="oFm"></output></label>
+<input id="fm" type="range" min="0.5" max="5" step="0.5" value="1">
+<label>Carrier frequency f<sub>c</sub> <output id="oFc"></output></label>
+<input id="fc" type="range" min="20" max="200" step="10" value="100">
+<label>Carrier amplitude V<sub>c</sub> <output id="oVc"></output></label>
+<input id="vc" type="range" min="1" max="10" step="0.5" value="5">
+<label>Message amplitude V<sub>m</sub> <output id="oVm"></output></label>
+<input id="vm" type="range" min="0" max="15" step="0.1" value="3">
+<table>
+<tr><td>V<sub>max</sub> = V<sub>c</sub> + V<sub>m</sub></td><td id="rMax"></td></tr>
+<tr><td>V<sub>min</sub> = V<sub>c</sub> − V<sub>m</sub></td><td id="rMin"></td></tr>
+<tr><td>μ = (V<sub>max</sub> − V<sub>min</sub>)/(V<sub>max</sub> + V<sub>min</sub>)</td><td id="rMu"></td></tr>
+<tr><td>Modulation</td><td id="rPct"></td></tr>
+<tr><td>Bandwidth 2f<sub>m</sub></td><td id="rBw"></td></tr>
+<tr><td>Sidebands</td><td id="rSb"></td></tr>
+<tr><td>State</td><td id="rSt" class="state"></td></tr>
+</table>
+<button id="rec">Record trial in table</button>
+</section>
+<section class="panel" aria-label="Waveforms">
+<p class="cap"><b>Message</b> (time axis: 3 message periods)</p>
+<canvas id="c1"></canvas>
+<p class="cap"><b>AM wave</b> with envelope</p>
+<canvas id="c2"></canvas>
+<p class="cap"><b>Spectrum</b> (carrier and sidebands)</p>
+<canvas id="c3"></canvas>
+</section>
+</div>
+<section class="panel log" style="margin-top:16px" aria-label="Observation table">
+<p class="cap"><b>Observation table</b></p>
+<table id="tbl"><thead><tr><th>Trial</th><th>f<sub>m</sub> (kHz)</th><th>f<sub>c</sub> (kHz)</th><th>V<sub>max</sub> (V)</th><th>V<sub>min</sub> (V)</th><th>μ</th></tr></thead><tbody></tbody></table>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ids=['fm','fc','vc','vm'];
+let trials=0;
+function setup(c){const r=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);return{x,w,h}}
+function axes(x,w,h){x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke()}
+function draw(){
+const fm=+$('fm').value,fc=+$('fc').value,vc=+$('vc').value,vm=+$('vm').value;
+$('oFm').textContent=fm+' kHz';$('oFc').textContent=fc+' kHz';$('oVc').textContent=vc+' V';$('oVm').textContent=vm.toFixed(1)+' V';
+const mu=vm/vc,vmax=vc+vm,vmin=vc-vm;
+$('rMax').textContent=vmax.toFixed(2)+' V';
+$('rMin').textContent=vmin.toFixed(2)+' V';
+$('rMu').textContent=mu.toFixed(3);
+$('rPct').textContent=(mu*100).toFixed(1)+' %';
+$('rBw').textContent=(2*fm)+' kHz';
+$('rSb').textContent=(fc-fm)+' / '+(fc+fm)+' kHz';
+$('rSt').textContent=mu>1.0001?'Overmodulated':(Math.abs(mu-1)<1e-3?'100 % (critical)':(mu===0?'Unmodulated':'Undermodulated'));
+const T=3/fm,N=1400,top=Math.max(vc+vm,vc)*1.15||1;
+let {x,w,h}=setup($('c1'));axes(x,w,h);
+x.strokeStyle=css('--msg');x.lineWidth=2;x.beginPath();
+for(let i=0;i<=N;i++){const t=T*i/N,v=vm*Math.sin(2*Math.PI*fm*t);const X=w*i/N,Y=h/2-v/top*h/2;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
+({x,w,h}=setup($('c2')));axes(x,w,h);
+x.strokeStyle=css('--am');x.lineWidth=1;x.beginPath();
+const M=Math.min(6000,Math.ceil(T*fc*12));
+for(let i=0;i<=M;i++){const t=T*i/M,env=vc+vm*Math.sin(2*Math.PI*fm*t),v=env*Math.sin(2*Math.PI*fc*t);const X=w*i/M,Y=h/2-v/top*h/2;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
+x.strokeStyle=css('--msg');x.setLineDash([5,4]);x.lineWidth=1.5;
+for(const s of[1,-1]){x.beginPath();for(let i=0;i<=N;i++){const t=T*i/N,e=vc+vm*Math.sin(2*Math.PI*fm*t);const X=w*i/N,Y=h/2-s*e/top*h/2;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()}
+x.setLineDash([]);
+({x,w,h}=setup($('c3')));
+const f0=Math.max(0,fc-12),f1=fc+12,px=f=>(f-f0)/(f1-f0)*w,sc=(h-28)/vc;
+x.strokeStyle=css('--line');x.beginPath();x.moveTo(0,h-18);x.lineTo(w,h-18);x.stroke();
+x.fillStyle=css('--mute');x.font='11px system-ui';x.textAlign='center';
+for(const[f,a,col]of[[fc-fm,vm/2,'--msg'],[fc,vc,'--car'],[fc+fm,vm/2,'--msg']]){
+x.strokeStyle=css(col);x.lineWidth=4;x.beginPath();x.moveTo(px(f),h-18);x.lineTo(px(f),h-18-a*sc);x.stroke();
+x.fillText(f+' kHz',px(f),h-4)}
+}
+ids.forEach(i=>$(i).addEventListener('input',draw));
+$('rec').addEventListener('click',()=>{
+const fm=+$('fm').value,fc=+$('fc').value,vc=+$('vc').value,vm=+$('vm').value,a=vc+vm,b=vc-vm;
+trials++;const r=$('tbl').tBodies[0].insertRow();
+[trials,fm,fc,a.toFixed(2),b.toFixed(2),((a-b)/(a+b)).toFixed(3)].forEach(v=>r.insertCell().textContent=v)});
+window.addEventListener('resize',draw);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+draw();
+</script>
+</body>
+</html>
